@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>作品大型收容所</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&family=M+PLUS+1p&display=swap" rel="stylesheet">
+    <style>
+       html, body {
+    margin: 0;
+    padding: 0;
+    cursor: none !important;
+}
+
+body {
+    background-image: url('Cloth.jpg'); 
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.img-follower {
+    width: 60px;
+    height: 60px;
+    position: fixed;
+    pointer-events: none;
+    z-index: 100000 !important;
+    background-image: url('Mouse.png'); 
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 1; 
+    transition: transform 0.1s ease;
+}
+
+.face-area {
+    width: 100%;
+}
+
+.face-area img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hat-area {
+    position: fixed; 
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 130%; 
+    max-width: 1300px; 
+    z-index: 200; 
+    pointer-events: none; 
+    transition: top 0.4s ease;
+}
+
+.hat-title {
+    position: absolute;
+    top: 56%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: #000000;
+    font-size: clamp(24px, 4.5vw, 60px); 
+    white-space: nowrap;
+    font-family: 'Chiron GoRound TC', 'HanaMinA', 'Microsoft JhengHei', sans-serif;
+    font-weight: bold;
+    letter-spacing: 0.5vw; 
+}
+
+.hat-area img {
+    width: 100%;
+    height: auto;
+}
+
+.bangs-nav {
+    position: fixed;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 100; 
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.bang-link {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 22vw;  
+    max-width: 250px; 
+    min-width: 130px; 
+    pointer-events: auto;
+    transition: transform 0.3s ease, top 0.3s;
+}
+
+.bang-link img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.center-b {
+    transform: translateX(-50%) translateY(0px);
+    z-index: 2; 
+}
+
+.left-b {
+    transform: translateX(-260%) translateY(0); 
+}
+
+.right-b {
+    transform: translateX(160%) translateY(0);
+}
+
+
+.bang-link:hover {
+    top: 10px;
+}
+
+.scrolled .bangs-nav {
+    top: -100px; 
+}
+.scrolled .hat-area {
+    top: -120px;
+}
+
+.hand-print {
+    position: absolute !important; 
+    width: clamp(80px, 10vw, 130px) !important; 
+    height: auto !important;
+    top: 29vw; 
+    right: 10%;
+    z-index: 99;
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.5s ease, transform 0.1s ease;
+    transform: none; 
+}
+
+.hand-print:active {
+    transform: scale(0.9);
+    filter: brightness(0.8);
+}
+
+.dialog-box {
+    display: none;
+    position: absolute;
+    top: 33vw; 
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 1.5vw 2.5vw;
+    border: 0.4vw solid #000;
+    border-radius: 2vw;
+    z-index: 98;
+    width: auto;
+    min-width: 20vw;
+    text-align: center;
+    font-family: 'Chiron GoRound TC', sans-serif;
+    font-weight: bold;
+    font-size: clamp(14px, 1.3vw, 24px);
+}
+
+.dialog-box::after {
+    content: '';
+    position: absolute;
+    top: -1.4vw; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 1vw solid transparent;
+    border-right: 1vw solid transparent;
+    border-bottom: 1.4vw solid #000;
+}
+
+.dialog-box::before {
+    content: '';
+    position: absolute;
+    top: -0.9vw;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 0.8vw solid transparent;
+    border-right: 0.8vw solid transparent;
+    border-bottom: 1vw solid white;
+    z-index: 1; 
+}
+
+.footer-text {
+    width: 100%;
+    padding: 6vw 0;
+    text-align: center;
+    font-family: 'Chiron GoRound TC', sans-serif;
+}
+
+.footer-text p {
+    display: inline-block; 
+    background-color: rgba(74, 55, 40, 0.6); 
+    border-radius: 80px; 
+    padding: 10px 30px; 
+    color: #fff; 
+    font-size: clamp(12px, 1.1vw, 16px);
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 0.1vw;
+    backdrop-filter: blur(3px); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+}
+
+.footer-text p:hover {
+    transform: translateY(-2px); 
+    background-color: rgba(74, 55, 40, 0.8); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.footer-text p:active {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.click-effect-img {
+    position: fixed;
+    pointer-events: none;
+    width: 50px; 
+    height: auto;
+    z-index: 999999;
+    animation: popOutAndFade 1.5s ease-out forwards;
+}
+
+@keyframes popOutAndFade {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 0;
+    }
+    30% {
+        transform: translate(-50%, -100%) scale(1.1) rotate(10deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -180%) scale(1) rotate(-10deg);
+        opacity: 0;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="img-follower" id="follower"></div>
+
+    <div class="hat-area">
+        <img src="Hat.png" alt="帽">
+        <h1 class="hat-title">首頁desu</h1>
+    </div>
+
+    <nav class="bangs-nav" id="navBar">
+        <a href="about.html" class="bang-link left-b"><img src="Left.png"></a>
+        <a href="index.html" class="bang-link center-b"><img src="Center.png"></a>
+        <a href="works.html" class="bang-link right-b"><img src="Right.png"></a>
+    </nav>
+    
+    <div class="face-area" style="position: relative; width: 100%;">
+        <img src="Face.jpg" alt="臉" style="width: 100%;">
+        
+        <img src="Hand.png" alt="手掌" class="hand-print" id="handBtn">
+        
+        <div class="dialog-box" id="dialog">
+            <p>首頁就是首頁</p>
+            <p>扯我頭髮看看阿:D</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        </div>
+
+<footer class="footer-text">
+    <p id="baldBtn">禿頭>:D</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
